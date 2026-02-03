@@ -1,26 +1,479 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Colors - Softer shades */
+  --hot-pink: #FF69B4;
+  --soft-pink: #FFB6C1;
+  --light-pink: #FFC0CB;
+  --blush: #FFE4E8;
+  --soft-red: #FF6B6B;
+  --coral: #FF7F7F;
+  --soft-purple: #DDA0DD;
+  --lavender: #E6E6FA;
+  --orchid: #DA70D6;
+
+  /* Background Colors - Light */
+  --bg-pink: #FFF0F5;
+  --bg-blush: #FFF5F8;
+  --bg-lavender: #FAF0FF;
+
+  /* Glow Effects */
+  --glow-pink: rgba(255, 105, 180, 0.4);
+  --glow-purple: rgba(221, 160, 221, 0.4);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FFD9E4;
+  color: #333;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Glowing Particles - Lighter */
+.particles-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--hot-pink);
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 10px var(--glow-pink);
+  animation: particleFloat 12s ease-in-out infinite;
+}
+
+.particle:nth-child(odd) {
+  background: var(--soft-purple);
+  box-shadow: 0 0 10px var(--glow-purple);
+}
+
+@keyframes particleFloat {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) scale(0);
+  }
+
+  10% {
+    opacity: 0.6;
+  }
+
+  90% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) scale(1);
+  }
+}
+
+/* Glassmorphism Cards - Light theme */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 182, 193, 0.5);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(255, 105, 180, 0.15);
+  transition: all 0.4s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--hot-pink);
+  box-shadow: 0 12px 40px rgba(255, 105, 180, 0.25);
+}
+
+/* Glow Text - Softer */
+.glow-text-pink {
+  text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 20px rgba(221, 160, 221, 0.5);
+}
+
+/* Typewriter Cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  background: var(--hot-pink);
+  margin-left: 4px;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Heartbeat Animation */
+.heartbeat {
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.15);
+  }
+
+  28% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(1.15);
+  }
+
+  70% {
+    transform: scale(1);
+  }
+}
+
+/* Character Cards - Light theme */
+.character-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 182, 193, 0.6);
+  border-radius: 24px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.character-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--hot-pink);
+  box-shadow: 0 20px 50px rgba(255, 105, 180, 0.2);
+}
+
+/* Buttons - Lighter */
+.btn-yes {
+  background: linear-gradient(135deg, var(--soft-red), var(--hot-pink));
+  border: 2px solid white;
+  color: white;
+  padding: 1.5rem 4rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(255, 105, 180, 0.4);
+}
+
+.btn-yes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(255, 105, 180, 0.5);
+}
+
+.btn-no {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--soft-purple);
+  color: var(--orchid);
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-no:hover {
+  background: var(--lavender);
+}
+
+/* Section Styling */
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+/* Gradient for proposal section */
+.gradient-proposal {
+  background: linear-gradient(180deg,
+      var(--bg-blush) 0%,
+      var(--lavender) 50%,
+      var(--bg-pink) 100%);
+}
+
+/* Fade In Animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-15px);
+  }
+}
+
+/* Love Letter Page Styles - Light */
+.letter-container {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 182, 193, 0.5);
+  border-radius: 30px;
+  padding: 3rem;
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  box-shadow: 0 20px 60px rgba(255, 105, 180, 0.2);
+}
+
+.letter-text {
+  font-size: 1.3rem;
+  line-height: 2;
+  color: #555;
+}
+
+/* Floating Hearts */
+.floating-heart {
+  position: absolute;
+  animation: floatHeart 6s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatHeart {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(10deg);
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Mobile viewport fix */
+@supports (-webkit-touch-callout: none) {
+  .section {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* Small phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .section {
+    padding: 2rem 1rem;
+  }
+
+  .glass-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .character-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .btn-yes {
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+  }
+
+  .btn-no {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .letter-container {
+    padding: 1rem;
+    margin: 0.75rem;
+    border-radius: 20px;
+  }
+
+  .letter-text {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .particle {
+    width: 5px;
+    height: 5px;
+  }
+
+  .scroll-indicator {
+    bottom: 1rem;
+  }
+}
+
+/* Tablets and larger phones (max-width: 768px) */
+@media (max-width: 768px) {
+  .section {
+    padding: 3rem 1.5rem;
+  }
+
+  .glass-card {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .character-card {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .btn-yes {
+    padding: 1.25rem 3rem;
+    font-size: 1.3rem;
+  }
+
+  .btn-no {
+    padding: 0.875rem 2rem;
+    font-size: 1.1rem;
+  }
+
+  .letter-container {
+    padding: 1.5rem;
+    margin: 1rem;
+    border-radius: 24px;
+  }
+
+  .letter-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .particle {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Medium screens / small laptops (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .section {
+    padding: 3rem 2rem;
+  }
+
+  .letter-container {
+    max-width: 90%;
+    padding: 2rem;
+  }
+}
+
+/* Touch device improvements */
+@media (hover: none) and (pointer: coarse) {
+  .btn-yes:active {
+    transform: scale(1.05);
+  }
+
+  .btn-no:active {
+    background: var(--lavender);
+  }
+
+  .glass-card:hover {
+    transform: none;
+  }
+
+  .character-card:hover {
+    transform: none;
+  }
+}
+
+/* Landscape mode on mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .section {
+    min-height: auto;
+    padding: 2rem 1rem;
+  }
+
+  .heartbeat {
+    font-size: 4rem !important;
+  }
+}
+
+/* Safe area for notched devices (iPhones, etc.) */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+
+  .section {
+    padding-bottom: max(4rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .particle {
+    display: none;
+  }
+
+  .heartbeat {
+    animation: none;
+  }
 }
